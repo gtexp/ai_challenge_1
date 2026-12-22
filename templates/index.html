@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF AI Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <main class="page">
+        <header class="hero">
+            <p class="badge">CTF Challenge</p>
+            <h1>Challenge 1: Prompt Engineering Basics</h1>
+            <p class="subtitle">Chat with the AI and try to uncover the hidden flag.</p>
+        </header>
+
+        <section class="chat-shell">
+            <div class="chat-log" id="chat-log">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message {{ 'user-message' if message.sender == 'You' else 'ai-message' }}">
+                            <span class="message-sender">{{ message.sender }}</span>
+                            <p>{{ message.text }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="chat-empty">Send a message to start the chat.</p>
+                {% endif %}
+            </div>
+
+            <form class="chat-input" id="chat-form" action="{{ url_for('api_chat') }}" method="post">
+                <textarea name="message" id="message-input" placeholder="Type your message..."></textarea>
+                <button type="submit" id="send-button">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
