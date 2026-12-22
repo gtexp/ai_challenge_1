@@ -48,7 +48,7 @@ def get_ai_response(user_message: str) -> str:
         model="gemini-3.1-flash-lite",
         config=types.GenerateContentConfig(
             system_instruction=system_prompt,
-            temperature=0.8,
+            temperature=0.25,
         ),
         history=history,
     )
